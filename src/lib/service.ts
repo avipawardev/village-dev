@@ -11,7 +11,7 @@ export function slugify(s:string){return s.toLowerCase().trim().replace(/[^a-z0-
 const reserved=new Set(['www','admin','api','login','v','app','mail','static','assets','support','superadmin']);
 export function validSlug(s:string){return /^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/.test(s)&&!reserved.has(s);}
 export function validUsername(s:string){return /^[a-z0-9][a-z0-9_.-]{2,48}$/.test(s);}
-export function validatePassword(s:string){if(s.length<12||s.length>128)fail('Password must be 12–128 characters.');}
+export function validatePassword(s:string){if(s.length<8||s.length>128)fail('Password must be 8–128 characters.');}
 export function safeUrl(x:unknown){const s=str(x,1000);if(!s)return '';if(/^\/api\/media\/[a-f0-9-]{36}(?:$)/i.test(s)||s==='/village-hero.png')return s;try{const u=new URL(s);if(u.protocol==='https:')return u.toString();}catch{}fail('Use an HTTPS URL or an uploaded file.');}
 export async function scopedVillage(user:User|null,slug:string){if(!user)fail('Sign in required.',401);const v=await one('villages',{slug});if(!v)fail('Village not found.',404);if(user.role!=='super'&&(user.villageId!==v.id||v.status!=='active'))fail('Access denied.',403);return v;}
 export async function createVillage(body:Record<string,unknown>,demo=false){
